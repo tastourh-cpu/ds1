@@ -5,7 +5,7 @@ print("==== GESTION DES TACHES ====")
 ch = -1
 
 while ch != 0:
-    print("\n1. Ajoute une tache   2. Afficher   3. Rechercher   6. Terminer une tache   0. Quitter")
+    print("\n1. Ajoute une tache   2. Afficher   3. Rechercher   4. Modifier   6. Terminer une tache   0. Quitter")
     ch = int(input("Votre choix: "))
 
     if ch == 1:
@@ -31,6 +31,26 @@ while ch != 0:
             print("Le titre existe!")
         else:
             print("Le titre n'existe pas.")
+
+    elif ch == 4:
+        if not ls:
+            print("Aucune tâche à modifier")
+        else:
+            for i in range(len(ls)):
+                print(i + 1, "-", ls[i], "[", etats[i], "]")
+            try:
+                num = int(input("Numéro de la tâche à modifier: "))
+                if 1 <= num <= len(ls):
+                    nouveau = input("Nouveau titre: ").strip()
+                    if nouveau == "":
+                        print("Erreur: le titre est vide")
+                    else:
+                        ls[num - 1] = nouveau
+                        print("Tâche modifiée avec succès!")
+                else:
+                    print("Erreur: numéro inexistant")
+            except ValueError:
+                print("Erreur: veuillez entrer un nombre")
 
     elif ch == 6:
         if not ls:
