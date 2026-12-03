@@ -5,7 +5,7 @@ print("==== GESTION DES TACHES ====")
 ch = -1
 
 while ch != 0:
-    print("\n1. Ajoute une tache   2. Afficher   3. Rechercher   4. Modifier   6. Terminer une tache   0. Quitter")
+    print("\n1. Ajoute une tache   2. Afficher   3. Rechercher   4. Modifier   5. Supprimer   6. Terminer une tache   0. Quitter")
     ch = int(input("Votre choix: "))
 
     if ch == 1:
@@ -47,6 +47,27 @@ while ch != 0:
                     else:
                         ls[num - 1] = nouveau
                         print("Tâche modifiée avec succès!")
+                else:
+                    print("Erreur: numéro inexistant")
+            except ValueError:
+                print("Erreur: veuillez entrer un nombre")
+
+    elif ch == 5:
+        if not ls:
+            print("Aucune tâche à supprimer")
+        else:
+            for i in range(len(ls)):
+                print(i + 1, "-", ls[i], "[", etats[i], "]")
+            try:
+                num = int(input("Numéro de la tâche à supprimer: "))
+                if 1 <= num <= len(ls):
+                    conf = input("Confirmer la suppression (o/n): ").strip().lower()
+                    if conf == "o":
+                        ls.pop(num - 1)
+                        etats.pop(num - 1)
+                        print("Tâche supprimée!")
+                    else:
+                        print("Suppression annulée")
                 else:
                     print("Erreur: numéro inexistant")
             except ValueError:
